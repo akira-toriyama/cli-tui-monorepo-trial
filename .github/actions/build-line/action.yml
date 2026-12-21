@@ -37,7 +37,9 @@ runs:
         args: release --clean --skip=publish,announce ${{ inputs.version == '' && '--snapshot' || '' }}
       env:
         GOTOOLCHAIN: local
-        GORELEASER_CURRENT_TAG: ${{ inputs.version }}
+        # A snapshot too: left to pick, GoReleaser takes the nearest tag, which is
+        # a prefixed one, and refuses it.
+        GORELEASER_CURRENT_TAG: ${{ inputs.version || 'v0.0.0' }}
     - id: check
       shell: bash
       env:

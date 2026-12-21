@@ -700,3 +700,5 @@ what furrow deliberately doesn't do, with rationale, in
 ## License
 
 MIT © akira-toriyama
+
+<!-- trial: cli change 1 -->
