@@ -1,0 +1,82 @@
+name: release
+
+# Every push to main: glyph rolls one draft per line, then each line that is due
+# a release is built, attested and attached to its draft. Publishing is a
+# separate human act; publish.yml follows it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    uses: akira-toriyama/glyph/.github/workflows/release.yml@v8.1.0
+    permissions:
+      contents: write
+      pull-requests: read
+
+  due:
+    needs: draft
+    if: needs.draft.outputs.packages != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lines: ${{ steps.due.outputs.lines }}
+    steps:
+      - id: due
+        env:
+          PACKAGES: ${{ needs.draft.outputs.packages }}
+        run: |
+          set -euo pipefail
+          jq . <<<"$PACKAGES"
+          echo "lines=$(jq -c '[.[] | select(.tag != null) | {path, tag}]' <<<"$PACKAGES")" >> "$GITHUB_OUTPUT"
+
+  assets:
+    needs: due
+    if: needs.due.outputs.lines != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ${{ fromJSON(needs.due.outputs.lines) }}
+    name: assets (${{ matrix.line.path }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      LINE: ${{ matrix.line.path }}
+      TAG: ${{ matrix.line.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: v
+        run: echo "version=${TAG#"$LINE"/}" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/build-line
+        id: build
+        with:
+          line: ${{ matrix.line.path }}
+          version: ${{ steps.v.outputs.version }}
+      - uses: ./.github/actions/attest-line
+        with:
+          line: ${{ matrix.line.path }}
+          project: ${{ steps.build.outputs.project }}
+          version: ${{ steps.build.outputs.version }}
+      - name: attach to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$LINE/dist"
+          gh release upload "$TAG" --clobber ./*.tar.gz ./*.spdx.sbom.json checksums.txt homebrew/Casks/*.rb
+          gh release view "$TAG" --json isDraft,tagName,targetCommitish,assets --jq '{isDraft,tagName,targetCommitish,assets:[.assets[].name]}'

@@ -1,0 +1,21 @@
+name: event-probe
+
+# Measurement only: which events a published draft raises, and with what ref.
+on:
+  push:
+    tags: ['*/v*']
+  release:
+    types: [created, published, released, edited]
+
+permissions: {}
+
+jobs:
+  probe:
+    name: ${{ github.event_name }}/${{ github.event.action || 'push' }} ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          EV: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+        run: echo "event=$EV action=$ACTION ref=$GITHUB_REF actor=$GITHUB_ACTOR sha=$GITHUB_SHA"

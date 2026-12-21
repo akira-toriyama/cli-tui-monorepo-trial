@@ -1,0 +1,33 @@
+name: publish
+
+# After a line's release is public, its cask goes to the tap — never before, so
+# the tap cannot name a file that is still a 404.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Re-push the cask of a published release (cli/vX.Y.Z)"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  cask:
+    if: contains(github.event.release.tag_name || inputs.tag, '/v') && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAP_KEY: ${{ secrets.TRIAL_TAP_DEPLOY_KEY }}
+        run: bash scripts/push-cask.sh "$TAG"
