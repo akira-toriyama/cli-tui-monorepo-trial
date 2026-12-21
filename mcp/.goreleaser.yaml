@@ -14,8 +14,6 @@ builds:
     ldflags:
       - -s -w
       - -X main.version={{.Version}}
-      - -X github.com/akira-toriyama/cli-tui-monorepo-trial/tui/internal/version.Commit={{.FullCommit}}
-      - -X github.com/akira-toriyama/cli-tui-monorepo-trial/tui/internal/version.Date={{.CommitDate}}
     goos: [linux, darwin]
     goarch: [amd64, arm64]
 
@@ -42,7 +40,7 @@ homebrew_casks:
     skip_upload: true
     directory: Casks
     # Stated, because the default is built from the bare tag this build is told
-    # (vX.Y.Z), and the release sits at tui/vX.Y.Z.
+    # (vX.Y.Z), and the release sits at mcp/vX.Y.Z.
     url:
       template: "https://github.com/akira-toriyama/cli-tui-monorepo-trial/releases/download/mcp/v{{ .Version }}/{{ .ArtifactName }}"
     homepage: https://github.com/akira-toriyama/cli-tui-monorepo-trial
