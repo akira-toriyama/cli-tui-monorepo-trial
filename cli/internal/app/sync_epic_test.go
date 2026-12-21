@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gittest"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gittest"
 )
 
 // A sync publishing an `epic activate` reports the switch in its progress.

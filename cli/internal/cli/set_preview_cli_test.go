@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // previewBoard seeds the four row shapes a set selection can meet: dated,

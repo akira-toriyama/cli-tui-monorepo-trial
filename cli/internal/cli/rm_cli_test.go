@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // rm previews by default, deletes shard + body with --yes, and its --json is

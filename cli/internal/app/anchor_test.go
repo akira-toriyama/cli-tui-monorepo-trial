@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // anchorFixture is the reschedule drill in miniature on a JST board: an epic

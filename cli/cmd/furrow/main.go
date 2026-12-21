@@ -16,7 +16,7 @@ import (
 	// identical write path.
 	_ "time/tzdata"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/cli"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/cli"
 )
 
 func main() {

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // moveMany is the batch move: an optional note appended to every moved task's

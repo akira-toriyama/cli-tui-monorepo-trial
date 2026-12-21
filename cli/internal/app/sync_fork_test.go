@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gitrepo"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gittest"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gitrepo"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gittest"
 )
 
 // A fork is one predecessor each side minted a DIFFERENT occurrence from. The

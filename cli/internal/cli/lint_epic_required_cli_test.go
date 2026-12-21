@@ -3,7 +3,7 @@ package cli
 import (
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // epic-required through the CLI: an open unfiled task on a board with an epic is

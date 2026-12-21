@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
 )
 
 // groupView is one epic's group in `ls --tree --json`: the epic's `epic ls`

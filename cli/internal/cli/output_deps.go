@@ -6,7 +6,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
 )
 
 // printBlocks is `show`'s reverse-edge block: the tasks waiting on the
