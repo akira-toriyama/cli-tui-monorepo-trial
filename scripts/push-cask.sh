@@ -8,19 +8,6 @@ work="$(mktemp -d)"
 gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.rb' --dir "$work/cask"
 cask="$(basename "$work"/cask/*.rb)"
 
-# A release answers 404 to anonymous clients for a while after it is published
-# (measured: at least 27 s), and brew is one: move the tap when the files answer.
-urls="$(sed -nE 's/^ *url "([^"]+)".*/\1/p' "$work/cask/$cask" | sed "s/#{version}/$want/g")"
-[ -n "$urls" ] || { echo "::error::$cask names no url"; exit 1; }
-start=$SECONDS
-for url in $urls; do
-  until curl -fsSL -r 0-0 -o /dev/null "$url"; do
-    [ $((SECONDS - start)) -lt 300 ] || { echo "::error::$url still fails after 5 minutes; the tap is untouched, run this again"; exit 1; }
-    sleep 3
-  done
-done
-echo "every file answers after $((SECONDS - start))s"
-
 umask 077
 printf '%s\n' "${TAP_KEY:?the tap deploy key is empty}" > "$work/key"
 export GIT_SSH_COMMAND="ssh -i $work/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -F /dev/null"
