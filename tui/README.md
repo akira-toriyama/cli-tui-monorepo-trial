@@ -408,3 +408,5 @@ github.com/pelletier/go-toml/v2  views.toml I/O (saved views)
 
 Note that since v2 the module paths moved from `github.com/charmbracelet/*`
 to `charm.land/*` (v1 keeps the old paths).
+
+<!-- trial: tui change 1 -->
