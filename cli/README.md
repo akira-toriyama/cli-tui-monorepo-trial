@@ -702,3 +702,5 @@ what furrow deliberately doesn't do, with rationale, in
 MIT © akira-toriyama
 
 <!-- trial: cli change 1 -->
+
+<!-- trial: cli change 2 -->
