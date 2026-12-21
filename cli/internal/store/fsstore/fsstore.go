@@ -14,7 +14,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // Store reads and writes a .furrow directory laid out as per-task shards:

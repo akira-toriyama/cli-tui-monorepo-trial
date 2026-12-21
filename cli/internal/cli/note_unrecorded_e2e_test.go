@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gittest"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gittest"
 )
 
 // The whole-stack view of a body write whose record cannot be kept: `furrow

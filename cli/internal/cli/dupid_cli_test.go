@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // The t-5xp5 repro, end to end: a hand-copied shard carrying the same inner id

@@ -3,7 +3,7 @@ package app
 import (
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // newDatedApp is newApp with a board calendar declared, so a repeating member

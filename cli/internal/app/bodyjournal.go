@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gitrepo"
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/store/fsstore"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gitrepo"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/store/fsstore"
 )
 
 // The touched-bodies journal makes "furrow itself wrote this body" durable

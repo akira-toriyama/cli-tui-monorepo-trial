@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // AddSpec is one task to bulk-create via AddMany. Like Add, a nil Priority

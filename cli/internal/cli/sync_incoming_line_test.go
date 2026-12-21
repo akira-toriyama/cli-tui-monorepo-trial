@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/app"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/app"
 )
 
 // incomingLine: grouped by kind in classifier order, moves carry from→to,

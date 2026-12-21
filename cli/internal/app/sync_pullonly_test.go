@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/gittest"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/gittest"
 )
 
 // A clone that only reads the board: its remote takes no push, which is what

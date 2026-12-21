@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v11/internal/core"
+	"github.com/akira-toriyama/cli-tui-monorepo-trial/cli/v12/internal/core"
 )
 
 // `set --add-ref/--rm-ref` is the after-the-fact edit for what `add --ref`
