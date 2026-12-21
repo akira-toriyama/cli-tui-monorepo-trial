@@ -11,6 +11,9 @@ path = "cli"            # furrow: tags cli/vX.Y.Z
 [[packages]]
 path = "tui"            # ridge: tags tui/vX.Y.Z
 
+[[packages]]
+path = "mcp"            # empty third line: tags mcp/vX.Y.Z
+
 [commit]
 
 # The gemoji vocabulary: https://github.com/github/gemoji
