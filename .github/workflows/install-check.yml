@@ -1,0 +1,29 @@
+name: install-check
+
+# Measurement only: what brew installs from the trial tap, on both systems.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  brew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - run: |
+          set -euo pipefail
+          command -v brew >/dev/null || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew --version
+          tap=akira-toriyama/cli-tui-monorepo-trial
+          brew tap "$tap"
+          for c in furrow ridge mcp; do brew install --cask "$tap/$c"; done
+          furrow --version; ridge --version; mcp --version
+          brew list --cask --versions
